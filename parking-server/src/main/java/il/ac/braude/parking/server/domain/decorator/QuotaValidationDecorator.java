@@ -27,10 +27,11 @@ public class QuotaValidationDecorator implements ReservationService {
 
     @Override
     public Optional<ParkingSpotDTO> reserveSpot(String spotId, String studentId, int expectedVersion) throws SQLException {
-        // TODO 4: Check activeCountProvider.applyAsInt(studentId).
-        // If >= maxActivePerStudent, return Optional.empty() immediately (WITHOUT calling delegate!).
-        // Otherwise delegate to this.delegate.reserveSpot(...).
-        throw new UnsupportedOperationException("TODO 4: QuotaValidationDecorator.reserveSpot() is not implemented yet");
+        // Station 4: short-circuit over-quota requests BEFORE they reach AuditLog or the repository.
+        if (activeCountProvider.applyAsInt(studentId) >= maxActivePerStudent) {
+            return Optional.empty();
+        }
+        return delegate.reserveSpot(spotId, studentId, expectedVersion);
     }
 
     @Override
