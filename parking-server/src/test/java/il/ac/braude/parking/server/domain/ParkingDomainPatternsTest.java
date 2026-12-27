@@ -107,10 +107,42 @@ public class ParkingDomainPatternsTest {
         assertEquals("AVAILABLE", fakeRepo.findById("A-02").orElseThrow().status());
     }
 
-    // TODO 5 (AI Workflow #2 - LM Studio / GitHub Copilot):
-    // Generate test05_maintenanceSpotAndQuotaReleaseRecovery() that verifies:
+    // Station 4 (AI Workflow #2 - GitHub Copilot): AI-assisted edge-case test.
     // 1) Reserving maintenance spot "A-03" returns Optional.empty() and does not mutate it.
     // 2) After S-1001 releases "A-01", their active quota drops to 0 and they can reserve "EV-01" at version 1.
+    @Test
+    @Order(5)
+    void test05_maintenanceSpotAndQuotaReleaseRecovery() throws Exception {
+        CoreReservationService core = new CoreReservationService(fakeRepo);
+        AuditLogReservationDecorator audit = new AuditLogReservationDecorator(core);
+        ReservationService service = new QuotaValidationDecorator(audit, 1, fakeRepo::countActiveReservations);
+
+        // (1) MAINTENANCE spot cannot be reserved and stays exactly as it was
+        ParkingSpotDTO maintBefore = fakeRepo.findById("A-03").orElseThrow();
+        assertTrue(service.reserveSpot("A-03", "S-1001", 1).isEmpty());
+        assertEquals(maintBefore, fakeRepo.findById("A-03").orElseThrow());
+        assertEquals("MAINTENANCE", fakeRepo.findById("A-03").orElseThrow().status());
+        assertNull(fakeRepo.findById("A-03").orElseThrow().reservedBy());
+
+        // (2) S-1001 fills the quota with A-01, so EV-01 is blocked...
+        assertTrue(service.reserveSpot("A-01", "S-1001", 1).isPresent());
+        assertEquals(1, fakeRepo.countActiveReservations("S-1001"));
+        assertTrue(service.reserveSpot("EV-01", "S-1001", 1).isEmpty());
+        assertEquals("AVAILABLE", fakeRepo.findById("EV-01").orElseThrow().status());
+
+        // ...after releasing A-01 the quota recovers to 0 and EV-01 (still version 1) can be reserved
+        Optional<ParkingSpotDTO> released = service.releaseSpot("A-01", "S-1001");
+        assertTrue(released.isPresent());
+        assertEquals("AVAILABLE", released.get().status());
+        assertEquals(0, fakeRepo.countActiveReservations("S-1001"));
+
+        Optional<ParkingSpotDTO> ev = service.reserveSpot("EV-01", "S-1001", 1);
+        assertTrue(ev.isPresent());
+        assertEquals("RESERVED", ev.get().status());
+        assertEquals("S-1001", ev.get().reservedBy());
+        assertEquals(2, ev.get().version());
+        assertEquals(1, fakeRepo.countActiveReservations("S-1001"));
+    }
 
     @Test
     @Order(6)
