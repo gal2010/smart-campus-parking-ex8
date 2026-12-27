@@ -19,8 +19,10 @@ public class StandardZoneStrategy implements AllocationStrategy {
 
     @Override
     public Optional<ParkingSpotDTO> selectSpot(List<ParkingSpotDTO> availableSpots, String requestedZone) {
-        // TODO 2a: Filter spots matching requestedZone (case-insensitive) AND where
-        // ParkingSpotStateFactory.fromSpot(spot).canReserve() is true, sort by spotId, return first.
-        throw new UnsupportedOperationException("TODO 2a: StandardZoneStrategy.selectSpot() is not implemented yet");
+        // Station 2a: first reservable spot in the requested zone, ordered by spotId.
+        return availableSpots.stream()
+                .filter(s -> s.zoneName().equalsIgnoreCase(requestedZone))
+                .filter(s -> ParkingSpotStateFactory.fromSpot(s).canReserve())
+                .min(Comparator.comparing(ParkingSpotDTO::spotId));
     }
 }
