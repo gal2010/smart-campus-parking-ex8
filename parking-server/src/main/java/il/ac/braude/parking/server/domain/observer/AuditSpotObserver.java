@@ -13,8 +13,8 @@ public class AuditSpotObserver implements SpotEventListener {
 
     @Override
     public void onSpotEvent(SpotEvent event) {
-        // TODO 6b: Format and append: event.eventType() + ":" + event.spot().spotId() + ":" + event.actorId()
-        throw new UnsupportedOperationException("TODO 6b: AuditSpotObserver.onSpotEvent() is not implemented yet");
+        // Station 5 (TODO 6b): record "<eventType>:<spotId>:<actorId>".
+        entries.add(event.eventType() + ":" + event.spot().spotId() + ":" + event.actorId());
     }
 
     public List<String> getEntries() {
