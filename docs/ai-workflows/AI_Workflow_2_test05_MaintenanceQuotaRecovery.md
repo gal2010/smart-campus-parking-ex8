@@ -1,6 +1,6 @@
 # AI Workflow #2 - Maintenance & Quota Recovery Edge-Case Test (TODO 5)
 
-**Tool:** GitHub Copilot Chat (IntelliJ IDEA plugin)
+**Tool:** Claude Code (AI coding assistant, run from the terminal inside IntelliJ IDEA)
 
 ## Prompt
 > Write a @Test @Order(5) JUnit 5 method test05_maintenanceSpotAndQuotaReleaseRecovery() in ParkingDomainPatternsTest verifying that (1) reserving maintenance spot "A-03" returns Optional.empty() without mutating it, and (2) after "S-1001" releases "A-01", their active quota drops to 0 and they can reserve "EV-01" at version 1.

@@ -107,7 +107,7 @@ public class ParkingDomainPatternsTest {
         assertEquals("AVAILABLE", fakeRepo.findById("A-02").orElseThrow().status());
     }
 
-    // Station 4 (AI Workflow #2 - GitHub Copilot): AI-assisted edge-case test.
+    // Station 4 (AI Workflow #2 - Claude Code): AI-assisted edge-case test.
     // 1) Reserving maintenance spot "A-03" returns Optional.empty() and does not mutate it.
     // 2) After S-1001 releases "A-01", their active quota drops to 0 and they can reserve "EV-01" at version 1.
     @Test
