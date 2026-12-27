@@ -19,7 +19,7 @@ public class AvailableState implements ParkingSpotState {
 
     @Override
     public ParkingSpotDTO reserve(ParkingSpotDTO current, String studentId) {
-        // Station 1a: AVAILABLE -> RESERVED, owned by the student, optimistic-lock version bumped.
+        // Station 1 (task 1a): AVAILABLE -> RESERVED, owned by the student, optimistic-lock version bumped.
         return new ParkingSpotDTO(current.spotId(), current.zoneName(), "RESERVED", studentId, current.version() + 1);
     }
 

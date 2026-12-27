@@ -27,7 +27,7 @@ public class QuotaValidationDecorator implements ReservationService {
 
     @Override
     public Optional<ParkingSpotDTO> reserveSpot(String spotId, String studentId, int expectedVersion) throws SQLException {
-        // Station 3 (TODO 4): short-circuit over-quota requests BEFORE they reach AuditLog or the repository.
+        // Station 3 (task 4): short-circuit over-quota requests BEFORE they reach AuditLog or the repository.
         if (activeCountProvider.applyAsInt(studentId) >= maxActivePerStudent) {
             return Optional.empty();
         }

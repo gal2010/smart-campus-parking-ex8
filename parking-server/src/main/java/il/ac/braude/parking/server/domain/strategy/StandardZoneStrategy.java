@@ -19,7 +19,7 @@ public class StandardZoneStrategy implements AllocationStrategy {
 
     @Override
     public Optional<ParkingSpotDTO> selectSpot(List<ParkingSpotDTO> availableSpots, String requestedZone) {
-        // Station 2a: first reservable spot in the requested zone, ordered by spotId.
+        // Station 2 (task 2a): first reservable spot in the requested zone, ordered by spotId.
         return availableSpots.stream()
                 .filter(s -> s.zoneName().equalsIgnoreCase(requestedZone))
                 .filter(s -> ParkingSpotStateFactory.fromSpot(s).canReserve())

@@ -18,7 +18,7 @@ public class PeakHoursPricingStrategy implements PricingStrategy {
 
     @Override
     public double calculateHourlyRate(ParkingSpotDTO spot, LocalTime requestTime) {
-        // Station 2b: base rate + EV surcharge, x1.5 during peak window [08:00, 12:00).
+        // Station 2 (task 2b): base rate + EV surcharge, x1.5 during peak window [08:00, 12:00).
         double rate = BASE_RATE + (isEvSpot(spot) ? EV_SURCHARGE : 0.0);
         boolean peak = !requestTime.isBefore(PEAK_START) && requestTime.isBefore(PEAK_END);
         return peak ? rate * PEAK_MULTIPLIER : rate;

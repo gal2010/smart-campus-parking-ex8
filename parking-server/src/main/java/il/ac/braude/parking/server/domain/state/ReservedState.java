@@ -24,7 +24,7 @@ public class ReservedState implements ParkingSpotState {
 
     @Override
     public ParkingSpotDTO release(ParkingSpotDTO current, String studentId) {
-        // Station 1b: only the student who holds the reservation may release it.
+        // Station 1 (task 1b): only the student who holds the reservation may release it.
         if (studentId == null || !studentId.equals(current.reservedBy())) {
             throw new IllegalStateException("Spot " + current.spotId() + " is reserved by " + current.reservedBy()
                     + " and cannot be released by " + studentId);

@@ -23,7 +23,7 @@ public class AuditLogReservationDecorator implements ReservationService {
 
     @Override
     public Optional<ParkingSpotDTO> reserveSpot(String spotId, String studentId, int expectedVersion) throws SQLException {
-        // Station 3 (TODO 3): delegate first, then record the outcome (mirrors releaseSpot below).
+        // Station 3 (task 3): delegate first, then record the outcome (mirrors releaseSpot below).
         Optional<ParkingSpotDTO> result = delegate.reserveSpot(spotId, studentId, expectedVersion);
         if (result.isPresent()) {
             auditLog.add("RESERVE_OK:" + spotId + ":" + studentId);

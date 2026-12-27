@@ -13,7 +13,7 @@ public class AuditSpotObserver implements SpotEventListener {
 
     @Override
     public void onSpotEvent(SpotEvent event) {
-        // Station 5 (TODO 6b): record "<eventType>:<spotId>:<actorId>".
+        // Station 5 (task 6b): record "<eventType>:<spotId>:<actorId>".
         entries.add(event.eventType() + ":" + event.spot().spotId() + ":" + event.actorId());
     }
 

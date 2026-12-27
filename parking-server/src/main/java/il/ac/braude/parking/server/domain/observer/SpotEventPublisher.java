@@ -20,7 +20,7 @@ public class SpotEventPublisher {
     }
 
     public void publish(SpotEvent event) {
-        // Station 5 (TODO 6a): notify every subscriber. CopyOnWriteArrayList iterates over a snapshot,
+        // Station 5 (task 6a): notify every subscriber. CopyOnWriteArrayList iterates over a snapshot,
         // so listeners may (un)subscribe concurrently without ConcurrentModificationException.
         Objects.requireNonNull(event, "event must not be null");
         for (SpotEventListener listener : listeners) {
