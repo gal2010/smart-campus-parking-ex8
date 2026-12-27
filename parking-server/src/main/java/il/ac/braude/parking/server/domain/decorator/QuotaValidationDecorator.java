@@ -1,0 +1,40 @@
+package il.ac.braude.parking.server.domain.decorator;
+
+import il.ac.braude.parking.common.ParkingSpotDTO;
+
+import java.sql.SQLException;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.function.ToIntFunction;
+
+/**
+ * GoF Decorator: enforces per-student active reservation quota BEFORE delegating downstream.
+ */
+public class QuotaValidationDecorator implements ReservationService {
+
+    private final ReservationService delegate;
+    private final int maxActivePerStudent;
+    private final ToIntFunction<String> activeCountProvider;
+
+    public QuotaValidationDecorator(
+            ReservationService delegate,
+            int maxActivePerStudent,
+            ToIntFunction<String> activeCountProvider) {
+        this.delegate = Objects.requireNonNull(delegate, "delegate must not be null");
+        this.maxActivePerStudent = maxActivePerStudent;
+        this.activeCountProvider = Objects.requireNonNull(activeCountProvider, "activeCountProvider must not be null");
+    }
+
+    @Override
+    public Optional<ParkingSpotDTO> reserveSpot(String spotId, String studentId, int expectedVersion) throws SQLException {
+        // TODO 4: Check activeCountProvider.applyAsInt(studentId).
+        // If >= maxActivePerStudent, return Optional.empty() immediately (WITHOUT calling delegate!).
+        // Otherwise delegate to this.delegate.reserveSpot(...).
+        throw new UnsupportedOperationException("TODO 4: QuotaValidationDecorator.reserveSpot() is not implemented yet");
+    }
+
+    @Override
+    public Optional<ParkingSpotDTO> releaseSpot(String spotId, String studentId) throws SQLException {
+        return delegate.releaseSpot(spotId, studentId);
+    }
+}
